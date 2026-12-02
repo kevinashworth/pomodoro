@@ -1,10 +1,9 @@
 # Next Steps
 
-> **Last updated December 2, 2026, at version 0.4.0.** Remove items as they ship.
+> **Last updated December 2, 2026, at version 0.5.0.** Remove items as they ship.
 
 ## Back burner
 
-- **Global start/pause hotkey:** a system-wide shortcut, probably with `tauri-plugin-global-shortcut`. It was planned in an early tray prototype but never built.
 - **Remove the positioner plugin:** the app calculates the window position itself. Remove the plugin from `src-tauri/src/lib.rs`, `src-tauri/Cargo.toml`, `package.json`, and both files in `src-tauri/capabilities/`, then retest tray positioning with `docs/manual-testing.md`.
 
 ## Archived history
