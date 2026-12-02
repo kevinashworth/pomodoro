@@ -6,6 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A Pomodoro timer built with Vite, React 19, TypeScript, and Tailwind CSS 4. The same frontend runs as a web app and inside a Tauri 2 macOS shell (`src-tauri/`), which adds desktop and menu-bar modes.
 
+The desktop app requires macOS 14 or later (`bundle.macOS.minimumSystemVersion` in `src-tauri/tauri.conf.json`). `backgroundThrottling: "disabled"` only takes effect from macOS 14, and without it a hidden or covered window plays the phase-end sound and notification late. Do not lower the minimum without solving that.
+
 ## Commands
 
 ```bash
