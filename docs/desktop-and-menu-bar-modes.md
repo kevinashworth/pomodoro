@@ -1,6 +1,6 @@
 # Desktop and Menu-Bar Modes
 
-> **Current as of November 2, 2026.**
+> **Current as of December 2, 2026.**
 
 ## What it does
 
@@ -32,7 +32,8 @@ Settings. Settings remains reachable from the tray menu or `⌘,`.
 ## Architecture
 
 - **Rust** (`src-tauri/src/lib.rs`): owns the current `AppMode`, builds the tray
-  once, installs/removes the native menu, changes activation policy, window
+  on entering menu-bar mode and removes it on leaving, installs/removes the
+  native menu, changes activation policy, window
   decorations, background color, size, always-on-top, and visibility, and
   handles mode-aware close/focus behavior.
 - **Commands**: `get_app_mode`, `set_app_mode`, `show_main_window`,
@@ -46,8 +47,14 @@ Settings. Settings remains reachable from the tray menu or `⌘,`.
   frontend navigates before asking Rust to show the window or change modes.
 - **Frontend**: `AppModeProvider` reads the mode from Rust on mount (important
   after a webview reload in menu-bar mode), listens for changes, and navigates
-  to `/` before requesting a mode switch. Tray show requests navigate first;
-  Rust reveals the window only after the requested route has rendered.
+  to `/` before requesting a mode switch (`src/context/app-mode.tsx`). Tray show
+  requests navigate first (`src/App.tsx`); Rust reveals the window only after
+  the requested route has rendered.
+- **Popup position**: the popup opens centered on the cursor, `MENU_BAR_GAP`
+  below the menu bar of the monitor under the cursor, clamped to stay on
+  screen. The tray icon's rect is the fallback if the cursor can't be read.
+- **Tray title**: `🍅` by default. With `showTimerInMenuBar` on in menu-bar
+  mode, `use-tray-title.ts` prepends the remaining time.
 - **Window sizing**: the webview content is `280×454` in both modes. Desktop
   mode adds the native title bar outside that content.
 

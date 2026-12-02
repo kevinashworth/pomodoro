@@ -3,11 +3,11 @@ import { isTauri } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 
 import { APP_MODE } from "@/constants/app-mode";
+import { FADE_OUT_MS, WINDOW_HIDE_REQUESTED_EVENT, WINDOW_SHOWN_EVENT } from "@/constants/window";
 import { useAppMode } from "@/context/app-mode";
 
-/** Keep in sync with FADE_OUT_MS in src-tauri/src/lib.rs; (FADE_IN_MS is frontend-only.) */
+/** Frontend-only. FADE_OUT_MS is shared with Rust and lives in `@/constants/window`. */
 const FADE_IN_MS = 100;
-const FADE_OUT_MS = 220;
 
 export function useWindowFade() {
   const { appMode } = useAppMode();
@@ -17,8 +17,8 @@ export function useWindowFade() {
   useEffect(() => {
     if (!isTauri()) return;
 
-    const unlistenShown = listen("window:shown", () => setVisible(true));
-    const unlistenHide = listen("window:hide-requested", () => setVisible(false));
+    const unlistenShown = listen(WINDOW_SHOWN_EVENT, () => setVisible(true));
+    const unlistenHide = listen(WINDOW_HIDE_REQUESTED_EVENT, () => setVisible(false));
 
     return () => {
       void unlistenShown.then((fn) => fn());

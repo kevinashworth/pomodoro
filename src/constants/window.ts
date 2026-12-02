@@ -5,3 +5,10 @@
 
 export const WINDOW_WIDTH = 280;
 export const WINDOW_HEIGHT = Math.ceil((WINDOW_WIDTH * (1 + Math.sqrt(5))) / 2);
+
+/** Keep in sync with FADE_OUT_MS in src-tauri/src/lib.rs. */
+export const FADE_OUT_MS = 220;
+
+/** Custom Tauri events emitted by src-tauri/src/lib.rs around menu-bar show and hide. */
+export const WINDOW_SHOWN_EVENT = "window:shown";
+export const WINDOW_HIDE_REQUESTED_EVENT = "window:hide-requested";

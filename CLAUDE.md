@@ -6,6 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A Pomodoro timer built with Vite, React 19, TypeScript, and Tailwind CSS 4. The same frontend runs as a web app and inside a Tauri 2 macOS shell (`src-tauri/`), which adds desktop and menu-bar modes.
 
+The desktop app requires macOS 14 or later (`bundle.macOS.minimumSystemVersion` in `src-tauri/tauri.conf.json`). `backgroundThrottling: "disabled"` only takes effect from macOS 14, and without it a hidden or covered window plays the phase-end sound and notification late. Do not lower the minimum without solving that.
+
 ## Commands
 
 ```bash
@@ -60,15 +62,15 @@ In `src-tauri/src/lib.rs`, the app always launches in desktop mode, and the tray
 
 ### Values duplicated across Rust and TypeScript
 
-Nothing enforces these at build time, so change both sides together:
+`src/constants/native-sync.test.ts` reads the Rust sources and `tauri.conf.json` as text and fails when these drift, so a unit test run (and CI) catches a one-sided change. Still change both sides together. If you rename a Rust constant or restructure `AppMode`, update the test's lookups too.
 
 | Value                       | Locations                                                                             |
 | --------------------------- | ------------------------------------------------------------------------------------- |
 | Menu, tray, and mode events | `src-tauri/src/menu_actions.rs`, `src/constants/menu.ts`, `src/constants/app-mode.ts` |
 | App mode strings            | `AppMode` in `src-tauri/src/lib.rs`, `src/constants/app-mode.ts`                      |
 | Window dimensions           | `src-tauri/src/lib.rs`, `src-tauri/tauri.conf.json`, `src/constants/window.ts`        |
-| `FADE_OUT_MS`               | `src-tauri/src/lib.rs`, `src/hooks/use-window-fade.ts`                                |
-| `window:*` event names      | `src-tauri/src/lib.rs`, `src/hooks/use-window-fade.ts`                                |
+| `FADE_OUT_MS`               | `src-tauri/src/lib.rs`, `src/constants/window.ts`                                     |
+| `window:*` event names      | `src-tauri/src/lib.rs`, `src/constants/window.ts`                                     |
 
 ### Sounds
 
@@ -80,7 +82,7 @@ Nothing enforces these at build time, so change both sides together:
 - `tests/setup.ts` mocks `howler` globally with `src/test/sound-mock.ts` and clears `localStorage` after each test.
 - Use `renderTimer` from `src/test/render-timer.tsx` for timer component tests. It seeds persisted state and wraps the required providers.
 - E2E tests select elements by `data-testid`. Seed timer state with `seedTimerStateOnInit`. Under a mocked `page.clock`, pass `dayId` explicitly.
-- Native window, tray, and menu behavior is not covered by automated tests. Use the checklist in `docs/2026-11-02-manual-testing.md`.
+- Native window, tray, and menu behavior is not covered by automated tests. Use the checklist in `docs/manual-testing.md`.
 
 ## Git workflow
 

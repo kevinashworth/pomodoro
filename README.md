@@ -14,7 +14,8 @@ Vite, React, TypeScript, and Tailwind CSS, packaged with Tauri.
 - **State persistence** — a running timer keeps its end time across reloads and relaunches
 - **Keyboard controls** — `Space` toggles start/pause, `Escape` backs out
 - **Desktop and menu-bar modes** (Tauri) — launches as a normal macOS desktop
-  app and can switch to a menu-bar popup from Settings
+  app and can switch to a menu-bar popup from Settings. Requires macOS 14
+  (Sonoma) or later
 - **Native desktop menu** (Tauri) — `⌘,` opens settings, `⌘1` returns to the
   timer, `⌘W` closes, `⌘Q` quits
 
