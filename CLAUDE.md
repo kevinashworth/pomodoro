@@ -60,15 +60,15 @@ In `src-tauri/src/lib.rs`, the app always launches in desktop mode, and the tray
 
 ### Values duplicated across Rust and TypeScript
 
-Nothing enforces these at build time, so change both sides together:
+`src/constants/native-sync.test.ts` reads the Rust sources and `tauri.conf.json` as text and fails when these drift, so a unit test run (and CI) catches a one-sided change. Still change both sides together. If you rename a Rust constant or restructure `AppMode`, update the test's lookups too.
 
 | Value                       | Locations                                                                             |
 | --------------------------- | ------------------------------------------------------------------------------------- |
 | Menu, tray, and mode events | `src-tauri/src/menu_actions.rs`, `src/constants/menu.ts`, `src/constants/app-mode.ts` |
 | App mode strings            | `AppMode` in `src-tauri/src/lib.rs`, `src/constants/app-mode.ts`                      |
 | Window dimensions           | `src-tauri/src/lib.rs`, `src-tauri/tauri.conf.json`, `src/constants/window.ts`        |
-| `FADE_OUT_MS`               | `src-tauri/src/lib.rs`, `src/hooks/use-window-fade.ts`                                |
-| `window:*` event names      | `src-tauri/src/lib.rs`, `src/hooks/use-window-fade.ts`                                |
+| `FADE_OUT_MS`               | `src-tauri/src/lib.rs`, `src/constants/window.ts`                                     |
+| `window:*` event names      | `src-tauri/src/lib.rs`, `src/constants/window.ts`                                     |
 
 ### Sounds
 
