@@ -80,7 +80,7 @@ In `src-tauri/src/lib.rs`, the app always launches in desktop mode, and the tray
 - `tests/setup.ts` mocks `howler` globally with `src/test/sound-mock.ts` and clears `localStorage` after each test.
 - Use `renderTimer` from `src/test/render-timer.tsx` for timer component tests. It seeds persisted state and wraps the required providers.
 - E2E tests select elements by `data-testid`. Seed timer state with `seedTimerStateOnInit`. Under a mocked `page.clock`, pass `dayId` explicitly.
-- Native window, tray, and menu behavior is not covered by automated tests. Use the checklist in `docs/2026-11-02-manual-testing.md`.
+- Native window, tray, and menu behavior is not covered by automated tests. Use the checklist in `docs/manual-testing.md`.
 
 ## Git workflow
 

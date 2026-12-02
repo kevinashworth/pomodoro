@@ -1,6 +1,6 @@
 # Manual Testing
 
-> **Current as of November 2, 2026.**
+> **Current as of December 2, 2026.**
 
 Automated coverage stops at the webview boundary. Native OS surfaces — the
 window chrome, app menu, tray, visibility, activation policy, and positioning —
@@ -42,8 +42,12 @@ Run `npm run dev:tauri` and check:
 - [ ] Dock icon and native app menu disappear.
 - [ ] Tray icon appears.
 - [ ] Left-click toggles the window; hidden → shown, visible → hidden.
-- [ ] Shown window is centered under the tray icon and `MENU_BAR_GAP` below the
-      menu bar.
+- [ ] Shown window is centered under the tray icon and `MENU_BAR_GAP` (16 px)
+      below the menu bar.
+- [ ] With the tray icon near the right edge of the screen, the window stays
+      fully on screen.
+- [ ] The window fades in when shown and fades out when hidden. Desktop mode
+      never fades.
 - [ ] On a multi-monitor setup, the window opens on the monitor whose menu bar
       was clicked.
 - [ ] Right-click opens the tray menu: Show Pomodoro, Settings…, Use Desktop
@@ -54,7 +58,8 @@ Run `npm run dev:tauri` and check:
 - [ ] **Settings…** reopens the window on the Settings page.
 - [ ] “Show timer in menu bar” is visible in Settings and updates the tray title.
 - [ ] Clicking away auto-hides the window.
-- [ ] Re-opening after auto-hide restores position and focus.
+- [ ] Re-opening after auto-hide shows the window under the tray icon again,
+      with focus.
 - [ ] Quit from the tray exits the app.
 - [ ] The Settings Quit button exits the app.
 - [ ] `⌘Q` is not expected to work in menu-bar mode.
