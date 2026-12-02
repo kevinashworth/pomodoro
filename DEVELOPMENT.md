@@ -20,6 +20,9 @@ regenerates and stages it. To refresh it manually after editing `package.json`:
 npx genversion -des src/version.mjs
 ```
 
+`npm run check:version` fails if `src/version.mjs` or `src-tauri/Cargo.toml` no longer
+matches `package.json`. CI runs it on every PR.
+
 `tauri.conf.json` reading `package.json` happens at build time and does not bundle
 it; only the version string from `src/version.mjs` reaches the frontend.
 

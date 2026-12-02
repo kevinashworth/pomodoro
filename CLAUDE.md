@@ -15,6 +15,7 @@ npm run build             # web production build
 npm run build:tauri       # desktop app bundle
 
 npm run check:types       # tsc --noEmit
+npm run check:version     # src/version.mjs and Cargo.toml match package.json
 npm run lint              # ESLint (lint:fix to apply fixes)
 npm run format            # Prettier check only; format:fix writes changes
 
@@ -84,6 +85,7 @@ Nothing enforces these at build time, so change both sides together:
 ## Git workflow
 
 - `main` is protected by a GitHub ruleset. All changes reach it through a branch and PR.
+- CI (`.github/workflows/ci.yml`) runs `check:version`, `check:types`, `lint`, `format`, unit tests, and e2e tests on PRs and pushes to `main`.
 - Claude may create branches and commits, but does not push or merge. The maintainer does both.
 
 ## Project notes
