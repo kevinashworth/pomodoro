@@ -2646,7 +2646,7 @@ dependencies = [
 
 [[package]]
 name = "pomodoro"
-version = "0.5.2"
+version = "0.5.3"
 dependencies = [
  "log",
  "serde",
