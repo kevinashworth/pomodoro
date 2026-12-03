@@ -9,7 +9,6 @@
     "main"
   ],
   "permissions": [
-    "positioner:default",
     "notification:default"
   ]
 }
