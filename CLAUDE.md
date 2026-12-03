@@ -88,7 +88,11 @@ In `src-tauri/src/lib.rs`, the app always launches in desktop mode, and the tray
 
 - `main` is protected by a GitHub ruleset. All changes reach it through a branch and PR.
 - CI (`.github/workflows/ci.yml`) runs `check:version`, `check:types`, `lint`, `format`, unit tests, and e2e tests on PRs and pushes to `main`.
-- Claude may create branches and commits, but does not push or merge. The maintainer does both.
+- **Work on a branch, never on `main`.** Before the first edit of a session, check `git branch --show-current`. If it is `main`, pull and create a branch named `<type>/<slug>`, using the commit types (`feat/`, `fix/`, `docs/`, `test/`, `ci/`, `chore/`, `refactor/`). Start unrelated work on its own branch from `main`. If two pending branches would edit the same lines (for example, both removing items from `docs/next-steps.md`), stack the second on the first and say so.
+- **Claude never pushes, merges, or opens PRs.** Commit locally, then say what is ready to push. When asked, draft the PR title and body as text. The maintainer pushes, opens the PR, and merges.
+- **Dependency changes get their own commit.** Adding, removing, or upgrading an npm dependency is committed alone: only `package.json` and `package-lock.json`, with a message like `deps: add zod` or `deps: remove @tauri-apps/plugin-positioner`. Commit it before the code that uses or stops using it, so the lockfile diff stays out of the code review. Use `npm install` and `npm uninstall`, and never hand-edit `package-lock.json`. Rust dependencies in `src-tauri/Cargo.toml` follow the same rule, but `Cargo.lock` is updated by `cargo` during a build. If `cargo` is not available, say that the maintainer's next build will update `Cargo.lock` and that it should be committed.
+- **Install cooldown.** `.npmrc` sets `min-release-age=7`, so npm installs only versions published at least 7 days ago. Compromised releases are usually caught and pulled within days. If an install fails because no version is old enough, say so and ask. Don't bypass it with `--min-release-age=0` or `min-release-age-exclude` without the maintainer's approval.
+- **Format what you change.** Run `npx prettier --write` on edited files, or `npm run format:fix`. `npm run format` must pass before committing.
 
 ## Project notes
 
