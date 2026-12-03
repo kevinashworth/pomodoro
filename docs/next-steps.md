@@ -1,10 +1,10 @@
 # Next Steps
 
-> **Last updated December 2, 2026, at version 0.5.0.** Remove items as they ship.
+> **Last updated December 2, 2026, at version 0.5.1.** Remove items as they ship.
 
 ## Back burner
 
-- **Remove the positioner plugin:** the app calculates the window position itself. Remove the plugin from `src-tauri/src/lib.rs`, `src-tauri/Cargo.toml`, `package.json`, and both files in `src-tauri/capabilities/`, then retest tray positioning with `docs/manual-testing.md`.
+Nothing planned right now.
 
 ## Archived history
 

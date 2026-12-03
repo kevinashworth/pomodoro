@@ -417,9 +417,6 @@ fn build_tray(app: &tauri::AppHandle) -> tauri::Result<()> {
             _ => {}
         })
         .on_tray_icon_event(|tray, event| {
-            // Required for tray-relative positioning.
-            tauri_plugin_positioner::on_tray_event(tray.app_handle(), &event);
-
             if let tauri::tray::TrayIconEvent::Click {
                 button: tauri::tray::MouseButton::Left,
                 button_state: tauri::tray::MouseButtonState::Up,
@@ -439,8 +436,7 @@ fn build_tray(app: &tauri::AppHandle) -> tauri::Result<()> {
 
 pub fn run() {
     let mut app = tauri::Builder::default()
-        .plugin(tauri_plugin_notification::init())
-        .plugin(tauri_plugin_positioner::init());
+        .plugin(tauri_plugin_notification::init());
 
     app = app.setup(|app_handle| {
         #[cfg(debug_assertions)]
